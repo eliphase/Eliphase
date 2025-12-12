@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+  <meta charset="UTF-8">
+  <title>Eliphase Soft Power - Betting Game</title>
+  <style>
+    body {
+      background-color: #1e1e2f;
+      color: white;
+      font-family: sans-serif;
+      padding: 20px;
+    }
+    .container {
+      background: #2e2e3e;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: auto;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      background: #00ffaa;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    h2 {
+      text-align: center;
+      color: #00ffaa;
+    }
+    .info {
+      margin-top: 15px;
+      color: #ffcc00;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2> Eliphase Soft Power - Betting Game
+  murahawe ikaze mwese kuri site web yanje yambere nkoze.
+  izina ryanje nitwa eliphase NIYOMWUNGERE .
+  ndabipfurije mwese kuroranirwa murino site web yanje.
+  MURAKOZE CANE NCUTI ZANJE
+  
+  WIPFUZA KUMENYA VYINSHI NYANDIKIRA KURI whatsapp: 65781753</h2>
+
+  <label>Izina ryawe</label>
+  <input type="text" id="username">
+
+  <label>Hitamwo umukino</label>
+  <select id="gameSelect">
+    <option value="">-- Hitamwo --</option>
+    <option value="Foot">Football</option>
+    <option value="Basket">Basketball</option>
+    <option value="Lotto">Lotto</option>
+  </select>
+
+  <label>Hitamwo Level</label>
+  <select id="level">
+    <option value="3">Level 1 (1-3)</option>
+    <option value="5">Level 2 (1-5)</option>
+    <option value="10">Level 3 (1-10)</option>
+  </select>
+
+  <label>Tomboza igiharuro</label>
+  <input type="number" id="userGuess">
+
+  <button onclick="startGame()">KINISHA</button>
+  <button onclick="resetGame()">RESET</button>
+
+  <p class="info" id="timer">? Timer: 10s</p>
+  <p class="info"><strong>Amanota:</strong> <span id="score">0</span></p>
+  <p id="result"></p>
+</div>
+
+<script>
+  let score = 0;
+  let countdown;
+  let timeLeft = 10;
+
+  function startTimer() {
+    timeLeft = 10;
+    document.getElementById("timer").textContent = "? Timer: 10s";
+
+    countdown = setInterval(() => {
+      timeLeft--;
+      document.getElementById("timer").textContent = "? Timer: " + timeLeft + "s";
+      if (timeLeft <= 0) {
+        clearInterval(countdown);
+document.getElementById("result").innerHTML = "? Watinze gusubiza!";
+      }
+    }, 1000);
+  }
+
+  function startGame() {
+    clearInterval(countdown);
+    startTimer();
+
+    let name = document.getElementById("username").value.trim();
+    let game = document.getElementById("gameSelect").value;
+    let level = parseInt(document.getElementById("level").value);
+    let guess = parseInt(document.getElementById("userGuess").value);
+    let number = Math.floor(Math.random() * level) + 1;
+    let result = document.getElementById("result");
+
+    if (name === "" || game === "" || isNaN(guess)) {
+      result.innerHTML = "?? Shiramwo vyose neza imbere yo gutangura!";
+      return;
+    }
+
+    if (guess === number) {
+      score++;
+      result.innerHTML = "?? " + name + ", fercitation! uratsinze igiharuro ni " + number;
+    } else {
+      result.innerHTML = "? " + name + ", yooooooh watsinzwe ! igiharuro cari " + number;
+    }
+
+    document.getElementById("score").textContent = score;
+  }
+
+  function resetGame() {
+    score = 0;
+    document.getElementById("score").textContent = 0;
+    document.getElementById("result").textContent = "";
+    document.getElementById("userGuess").value = "";
+    clearInterval(countdown);
+    document.getElementById("timer").textContent = "? Timer: 10s";
+  }
+</script>
+</body>
+</html>
